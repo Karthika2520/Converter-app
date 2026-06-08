@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="inches.css">
+    <title>Length converter</title>
+</head>
+<body>
+    <div id="backs">
+    <div class="black">
+        <h1 style="color:#FFD700;">Length Converter</h1>
+       <br>
+       <br>
+        <input type="text" id="input_box" placeholder=" Enter the measure">
+        <br>
+       <br>
+        <select class="def" id="fromUnit">
+            <option value="ft">Feet (ft)</option>
+            <option value="m">Meter (m)</option>
+            <option value="in">Inch (in)</option>
+            <option value="cm">Centimeter (cm)</option>
+        </select><br>
+       <br>
+        <select class="def" id="toUnit">
+             <option value="ft">Feet (ft)</option>
+            <option value="m">Meter (m)</option>
+            <option value="in">Inch (in)</option>
+            <option value="cm">Centimeter (cm)</option>           
+        </select>
+        <br>
+       <br>
+        <button class="btns" onclick="convert()">Converter</button>
+       <br>
+       <br>
+        <div id="result">
+             
+        </div>
+        <br>
+       <br>
+        
+        <button class="btns" onclick="window.location.href='header.html'">Back</button>
+    </div>
+    
+    </div>
+
+     <script>
+        function convert()
+        {
+            let n=Number(document.getElementById("input_box").value);
+            let f=document.getElementById("fromUnit").value;
+            let t=document.getElementById("toUnit").value;
+            let cm;
+            if(f==="cm")
+            cm=n;
+            else if(f==="ft")
+            cm=n*30.48
+            else if(f==="m")
+            cm=n*100
+            else if(f==="in")
+            cm=n*2.54
+            
+            let res;
+            if(t==="cm")
+            res=cm;
+            else if(t==="ft")
+            res=cm/30.48;
+            else if(t==="m")
+            res=cm/100;
+            else if(t==="in")
+            res=cm/2.54;
+
+            const k=document.getElementById("result");
+            k.innerHTML=res.toFixed(2)+t;
+        }
+        
+
+     </script>
+
+</body>
+</html>

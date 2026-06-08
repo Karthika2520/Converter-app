@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="inches.css">
+    <title>time converter</title>
+</head>
+<body>
+    <div id="backs">
+    <div class="black">
+        <h1 style="color:#FFD700;">Time Converter</h1>
+       <br>
+       <br>
+        <input type="text" id="input_box" placeholder=" Enter the measure">
+        <br>
+       <br>
+        <select class="def" id="fromUnit">
+            <option value="s">Second (s)</option>
+            <option value="m">Minute (m)</option>
+            <option value="h">Hour (h)</option>
+            <option value="d">Day (d)</option>
+        </select><br>
+       <br>
+        <select class="def" id="toUnit">
+          <option value="s">Second (s)</option>
+            <option value="m">Minute (m)</option>
+            <option value="h">Hour (h)</option>
+            <option value="d">Day (d)</option>           
+        </select>
+        <br>
+       <br>
+        <button class="btns" onclick="convert()">Converter</button>
+       <br>
+       <br>
+        <div id="result">
+             
+        </div>
+        <br>
+       <br>
+        
+        <button class="btns" onclick="window.location.href='header.html'">Back</button>
+    </div>
+    
+    </div>
+
+     <script>
+        function convert()
+        {
+            let n=Number(document.getElementById("input_box").value);
+            let f=document.getElementById("fromUnit").value;
+            let t=document.getElementById("toUnit").value;
+            let cm;
+            let res;
+
+            if(f===t)
+            res=n;
+            else if(f==="s" && t==="m")
+            res=n/60;
+            else if(f=="s" && t==="h")
+            res=n/3600;
+        else if(f==="s" && t==="d")
+        res=n/86400;
+
+     else if(f==="m" && t==="s")
+            res=n*60;
+            else if(f=="m" && t==="h")
+            res=n/60;
+        else if(f==="m" && t==="d")
+        res=n/1440;
+
+         else if(f==="d" && t==="s")
+            res=n*86400;
+            else if(f=="d" && t==="m")
+            res=n*1440;
+        else if(f==="d" && t==="h")
+        res=n*24;
+
+           else if(f==="h" && t==="s")
+            res=n*3600;
+            else if(f=="h" && t==="m")
+            res=n*60;
+        else if(f==="h" && t==="d")
+        res=n/24;
+
+
+            const k=document.getElementById("result");
+            k.innerHTML=res+" "+t;
+        }
+        
+
+     </script>
+
+</body>
+</html>

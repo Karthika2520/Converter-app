@@ -1,0 +1,26 @@
+.choose{
+    background-image: url("https://png.pngtree.com/thumb_back/fh260/background/20231110/pngtree-vibrant-watercolor-lgbtq-pride-banner-rainbow-splash-illustration-for-website-background-image_13795970.png");
+    height:100vh;
+    width:100vw;
+    align-items: center;
+    background-repeat: no-repeat;
+     background-size: cover;
+    background-position: center;
+    margin-top: 0px;
+    
+}
+.but{
+    height:50px;
+    width:200px;
+    background-color: #FFCC33;
+    border-color:#FFFFFF;
+    border-radius: 10px;
+    margin:10px;
+    
+}
+.kkk{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: #2C3E50;
+    font-weight: bold;
+
+}

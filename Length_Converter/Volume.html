@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="inches.css">
+    <title>Area converter</title>
+</head>
+<body>
+    <div id="backs">
+    <div class="black">
+        <h1 style="color:#FFD700;">Volume Converter</h1>
+       <br>
+       <br>
+        <input type="text" id="input_box" placeholder=" Enter the measure">
+        <br>
+       <br>
+        <select class="def" id="fromUnit">
+            <option value="l">Liter(l)</option>
+            <option value="ml">Milliliter (ml)</option>
+            <option value="g">Gallon (g)</option>
+            
+        </select><br>
+       <br>
+        <select class="def" id="toUnit">
+             <option value="l">Liter(l)</option>
+            <option value="ml">Milliliter (ml)</option>
+            <option value="g">Gallon (g)</option>
+        </select>
+        <br>
+       <br>
+        <button class="btns" onclick="convert()">Converter</button>
+       <br>
+       <br>
+        <div id="result">
+             
+        </div>
+        <br>
+       <br>
+        
+        <button class="btns" onclick="window.location.href='header.html'">Back</button>
+    </div>
+    
+    </div>
+
+     <script>
+        function convert()
+        {
+             let n = Number(document.getElementById("input_box").value);
+    let f = document.getElementById("fromUnit").value;
+    let t = document.getElementById("toUnit").value;
+    let res;
+
+    if(f === t)
+        res = n;
+
+    // Liter conversions
+    else if(f === "l" && t === "ml")
+        res = n * 1000;
+    else if(f === "l" && t === "g")
+        res = n / 3.78541;
+
+    // Milliliter conversions
+    else if(f === "ml" && t === "l")
+        res = n / 1000;
+    else if(f === "ml" && t === "g")
+        res = n / 3785.41;
+
+    // Gallon conversions
+    else if(f === "g" && t === "l")
+        res = n * 3.78541;
+    else if(f === "g" && t === "ml")
+        res = n * 3785.41;
+
+    const k = document.getElementById("result");
+    k.innerHTML = res.toFixed(4) + " " + t;
+           }   </script>
+
+</body>
+</html>

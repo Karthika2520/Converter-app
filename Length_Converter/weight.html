@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="inches.css">
+    <title>time converter</title>
+</head>
+<body>
+    <div id="backs">
+    <div class="black">
+        <h1 style="color:#FFD700;">Weight Converter</h1>
+       <br>
+       <br>
+        <input type="text" id="input_box" placeholder=" Enter the measure">
+        <br>
+       <br>
+        <select class="def" id="fromUnit">
+            <option value="kg">Kilogram (kg)</option>
+            <option value="g">Gram (g)</option>
+            <option value="p">Pound (p)</option>
+            <option value="mg">Milligram (mg)</option>
+        </select><br>
+       <br>
+        <select class="def" id="toUnit">
+           <option value="kg">Kilogram (kg)</option>
+            <option value="g">Gram (g)</option>
+            <option value="p">Pound (p)</option>
+            <option value="mg">Milligram (mg)</option>       
+        </select>
+        <br>
+       <br>
+        <button class="btns" onclick="convert()">Converter</button>
+       <br>
+       <br>
+        <div id="result">
+             
+        </div>
+        <br>
+       <br>
+        
+        <button class="btns" onclick="window.location.href='header.html'">Back</button>
+    </div>
+    
+    </div>
+
+     <script>
+        function convert()
+        {
+            let n = Number(document.getElementById("input_box").value);
+    let f = document.getElementById("fromUnit").value;
+    let t = document.getElementById("toUnit").value;
+    let res;
+
+    if(f === t)
+        res = n;
+
+    // Kilogram conversions
+    else if(f === "kg" && t === "g")
+        res = n * 1000;
+    else if(f === "kg" && t === "mg")
+        res = n * 1000000;
+    else if(f === "kg" && t === "p")
+        res = n * 2.20462;
+
+    // Gram conversions
+    else if(f === "g" && t === "kg")
+        res = n / 1000;
+    else if(f === "g" && t === "mg")
+        res = n * 1000;
+    else if(f === "g" && t === "p")
+        res = n / 453.592;
+
+    // Milligram conversions
+    else if(f === "mg" && t === "kg")
+        res = n / 1000000;
+    else if(f === "mg" && t === "g")
+        res = n / 1000;
+    else if(f === "mg" && t === "p")
+        res = n / 453592;
+
+    // Pound conversions
+    else if(f === "p" && t === "kg")
+        res = n / 2.20462;
+    else if(f === "p" && t === "g")
+        res = n * 453.592;
+    else if(f === "p" && t === "mg")
+        res = n * 453592;
+
+    const k = document.getElementById("result");
+    k.innerHTML = res.toFixed(4) + " " + t;
+            
+        }
+        
+
+     </script>
+
+</body>
+</html>
